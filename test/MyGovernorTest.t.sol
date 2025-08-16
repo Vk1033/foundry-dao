@@ -17,7 +17,7 @@ contract MyGovernorTest is Test {
 
     uint256 constant INITIAL_SUPPLY = 100 ether;
     uint256 constant MIN_DELAY = 3600;
-    uint256 constant VOTING_DELAY = 1;
+    uint256 constant VOTING_DELAY = 7200;
     uint256 constant VOTING_PERIOD = 50400; // 1 week in seconds
 
     function setUp() public {
@@ -27,7 +27,7 @@ contract MyGovernorTest is Test {
         vm.startPrank(USER);
         govToken.delegate(USER);
 
-        timeLock = new TimeLock(1 days, new address[](0), new address[](0));
+        timeLock = new TimeLock(MIN_DELAY, new address[](0), new address[](0));
         governor = new MyGovernor(govToken, timeLock);
 
         bytes32 proposerRole = timeLock.PROPOSER_ROLE();
